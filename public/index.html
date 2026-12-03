@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Static web app hosted on Firebase Hosting with GitHub Actions CI/CD."
+    />
+    <title>Antigravity — Test Page</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Antigravity</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#workflow">Deploy Workflow</a>
+          <a
+            href="https://firebase.google.com/docs/hosting"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Docs</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Firebase Hosting + GitHub Actions</p>
+          <h1>Fast, secure static hosting ready for production.</h1>
+          <p class="lead">
+            This site is served from <code>public/</code> via Firebase Hosting
+            with automatic pull-request preview channels and live deploys on
+            merge to <code>main</code>.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#workflow">View setup steps</a>
+            <button class="button secondary" id="env-check-btn" type="button">
+              Check runtime info
+            </button>
+          </div>
+          <p class="status-output" id="env-status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <h2>Included out of the box</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Clean URLs &amp; Headers</h3>
+              <p>
+                Configured in <code>firebase.json</code> with
+                <code>cleanUrls</code>, security headers, and static asset
+                caching.
+              </p>
+            </article>
+            <article class="card">
+              <h3>PR Preview Channels</h3>
+              <p>
+                Every pull request targeting <code>main</code> builds an
+                isolated 7-day preview URL via GitHub Actions.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Live Deploy on Merge</h3>
+              <p>
+                Merging to <code>main</code> automatically publishes
+                <code>public/</code> to your live Firebase Hosting channel.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="workflow">
+        <div class="container">
+          <h2>Finish connecting Firebase</h2>
+          <ol class="steps">
+            <li>
+              Replace <code>YOUR_FIREBASE_PROJECT_ID</code> in
+              <code>.firebaserc</code> and
+              <code>.github/workflows/*.yml</code> with your Firebase project
+              ID.
+            </li>
+            <li>
+              Add a <code>FIREBASE_SERVICE_ACCOUNT</code> repository secret in
+              GitHub (JSON key for a service account with the
+              <strong>Firebase Hosting Admin</strong> role).
+            </li>
+            <li>
+              Test locally with
+              <code>npx -y firebase-tools@latest emulators:start --only hosting</code>.
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Built for Firebase Hosting &middot; Edit <code>public/index.html</code> to customize.</p>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
