@@ -1,115 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Static web app hosted on Firebase Hosting with GitHub Actions CI/CD."
-    />
-    <title>Antigravity — Test Page</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="./">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span>Antigravity</span>
-        </a>
-        <nav class="nav" aria-label="Primary">
-          <a href="#features">Features</a>
-          <a href="#workflow">Deploy Workflow</a>
-          <a
-            href="https://firebase.google.com/docs/hosting"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Docs</a
-          >
-        </nav>
-      </div>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Pentesting: How Autonomous AI Penetration Testing Works</title>
+  <meta name="description" content="A technical research briefing on agentic pentesting: multi-agent architecture, the observe-reason-act-validate execution loop, real-world benchmarks, tools, and safety guardrails." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#overview">Security Research Brief</a>
+      <span class="header-meta">Agentic Offensive Security &middot; 2026</span>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-title">On this page</p>
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#overview">Overview</a></li>
+        <li><a class="toc-link" href="#architecture">Core Architecture</a></li>
+        <li><a class="toc-link" href="#execution-loop">Execution Loop</a></li>
+        <li><a class="toc-link" href="#comparison">How It Compares</a></li>
+        <li><a class="toc-link" href="#benchmarks">Benchmarks &amp; Ecosystem</a></li>
+        <li><a class="toc-link" href="#guardrails">Limitations &amp; Guardrails</a></li>
+      </ul>
+    </nav>
 
     <main>
-      <section class="hero">
-        <div class="container">
-          <p class="eyebrow">Firebase Hosting + GitHub Actions</p>
-          <h1>Fast, secure static hosting ready for production.</h1>
-          <p class="lead">
-            This site is served from <code>public/</code> via Firebase Hosting
-            with automatic pull-request preview channels and live deploys on
-            merge to <code>main</code>.
+      <header class="article-hero" id="overview">
+        <p class="eyebrow">Technical Research Briefing</p>
+        <h1>Agentic Pentesting: How Autonomous AI Penetration Testing Works</h1>
+        <p class="lead">
+          Agentic pentesting uses autonomous, goal-directed AI agents to plan attacks, select and execute offensive tools, interpret live responses, chain vulnerabilities, and prove exploitability—bridging the gap between static scanners and manual red teams.
+        </p>
+        <div class="hero-stats">
+          <span>Updated December 2026</span>
+          <span>&middot;</span>
+          <span>6 min read</span>
+          <span>&middot;</span>
+          <span>Architecture, Benchmarks &amp; Safety</span>
+        </div>
+      </header>
+
+      <section class="section" aria-labelledby="heading-diff">
+        <h2 id="heading-diff">What Makes a Pentest "Agentic"?</h2>
+        <p>
+          Traditional automated scanners (DAST and vulnerability scanners) execute fixed checklists against known signatures and emit long lists of unverified alerts. They cannot recognize that an information disclosure on one endpoint, combined with weak token validation on another, yields a full account takeover.
+        </p>
+        <div class="callout">
+          <p>
+            <strong>Core distinction:</strong> A scanner executes a list; an agent pursues a goal. Each agent carries an objective, chooses its own tooling, reads the target's real response, re-plans from what it just learned, and shares state across a coordinated swarm.
           </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#workflow">View setup steps</a>
-            <button class="button secondary" id="env-check-btn" type="button">
-              Check runtime info
+        </div>
+      </section>
+
+      <section class="section" id="architecture" aria-labelledby="heading-arch">
+        <h2 id="heading-arch">1. Core Multi-Agent Architecture</h2>
+        <p>
+          Production agentic pentesting systems are rarely a single LLM wired directly to a shell. They rely on a disciplined <strong>five-layer architecture</strong> that separates planning, specialized execution, shared memory, sandboxing, and independent validation. Select a layer below to inspect its role:
+        </p>
+
+        <div class="arch-explorer" id="arch-explorer">
+          <div class="arch-layers" role="tablist" aria-label="Architecture layers">
+            <button class="arch-btn active" type="button" id="arch-btn-0">
+              <span class="arch-btn-num">Layer 01</span>
+              <span class="arch-btn-label">Coordinator Agent</span>
+            </button>
+            <button class="arch-btn" type="button" id="arch-btn-1">
+              <span class="arch-btn-num">Layer 02</span>
+              <span class="arch-btn-label">Specialist Sub-Agents</span>
+            </button>
+            <button class="arch-btn" type="button" id="arch-btn-2">
+              <span class="arch-btn-num">Layer 03</span>
+              <span class="arch-btn-label">Shared Memory</span>
+            </button>
+            <button class="arch-btn" type="button" id="arch-btn-3">
+              <span class="arch-btn-num">Layer 04</span>
+              <span class="arch-btn-label">Sandboxed Tools</span>
+            </button>
+            <button class="arch-btn" type="button" id="arch-btn-4">
+              <span class="arch-btn-num">Layer 05</span>
+              <span class="arch-btn-label">Validators &amp; Guardrails</span>
             </button>
           </div>
-          <p class="status-output" id="env-status" aria-live="polite"></p>
-        </div>
-      </section>
 
-      <section class="section" id="features">
-        <div class="container">
-          <h2>Included out of the box</h2>
-          <div class="grid">
-            <article class="card">
-              <h3>Clean URLs &amp; Headers</h3>
-              <p>
-                Configured in <code>firebase.json</code> with
-                <code>cleanUrls</code>, security headers, and static asset
-                caching.
-              </p>
-            </article>
-            <article class="card">
-              <h3>PR Preview Channels</h3>
-              <p>
-                Every pull request targeting <code>main</code> builds an
-                isolated 7-day preview URL via GitHub Actions.
-              </p>
-            </article>
-            <article class="card">
-              <h3>Live Deploy on Merge</h3>
-              <p>
-                Merging to <code>main</code> automatically publishes
-                <code>public/</code> to your live Firebase Hosting channel.
-              </p>
-            </article>
+          <div class="arch-detail" aria-live="polite">
+            <div>
+              <h3 id="arch-title">Coordinator / Supervisor Agent</h3>
+              <p id="arch-desc"></p>
+            </div>
+            <div class="arch-meta-grid">
+              <div class="arch-meta-item">
+                <span>Primary Inputs</span>
+                <p id="arch-inputs"></p>
+              </div>
+              <div class="arch-meta-item">
+                <span>Primary Outputs</span>
+                <p id="arch-outputs"></p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-muted" id="workflow">
-        <div class="container">
-          <h2>Finish connecting Firebase</h2>
-          <ol class="steps">
-            <li>
-              Replace <code>YOUR_FIREBASE_PROJECT_ID</code> in
-              <code>.firebaserc</code> and
-              <code>.github/workflows/*.yml</code> with your Firebase project
-              ID.
-            </li>
-            <li>
-              Add a <code>FIREBASE_SERVICE_ACCOUNT</code> repository secret in
-              GitHub (JSON key for a service account with the
-              <strong>Firebase Hosting Admin</strong> role).
-            </li>
-            <li>
-              Test locally with
-              <code>npx -y firebase-tools@latest emulators:start --only hosting</code>.
-            </li>
-          </ol>
+      <section class="section" id="execution-loop" aria-labelledby="heading-loop">
+        <h2 id="heading-loop">2. How It Works: The Execution Loop</h2>
+        <p>
+          At runtime, agents run a continuous <strong>Observe &rarr; Reason &rarr; Act &rarr; Validate</strong> cycle across five phases. Step through an example authorization-bypass workflow below:
+        </p>
+
+        <div class="loop-box">
+          <div class="loop-steps" role="tablist" aria-label="Execution phases">
+            <button class="loop-step-btn active" type="button" id="loop-btn-0">1. Recon</button>
+            <button class="loop-step-btn" type="button" id="loop-btn-1">2. Hypothesis</button>
+            <button class="loop-step-btn" type="button" id="loop-btn-2">3. Exploit &amp; Chain</button>
+            <button class="loop-step-btn" type="button" id="loop-btn-3">4. Validate</button>
+            <button class="loop-step-btn" type="button" id="loop-btn-4">5. Report &amp; Re-test</button>
+          </div>
+          <h3 id="loop-title">1. Context Ingestion &amp; Reconnaissance</h3>
+          <p id="loop-desc"></p>
+          <pre class="loop-trace" id="loop-trace"></pre>
+        </div>
+      </section>
+
+      <section class="section" id="comparison" aria-labelledby="heading-comp">
+        <h2 id="heading-comp">3. How It Compares</h2>
+        <p>
+          Agentic pentesting sits between traditional automated scanning and manual engagements—delivering continuous, parallel coverage with adaptive reasoning while still relying on humans for deep business-logic judgment.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Traditional Scanners</th>
+                <th class="col-highlight">Agentic Pentesting</th>
+                <th>Manual Pentesting</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Execution model</td>
+                <td>Static playbooks &amp; signature rules</td>
+                <td class="col-highlight">Goal-directed reasoning &amp; adaptive loops</td>
+                <td>Expert intuition &amp; creative exploration</td>
+              </tr>
+              <tr>
+                <td>Exploit chaining</td>
+                <td>Minimal (isolated checks)</td>
+                <td class="col-highlight">Strong on multi-step technical chains</td>
+                <td>Best on novel chains &amp; business logic</td>
+              </tr>
+              <tr>
+                <td>False positives</td>
+                <td>High</td>
+                <td class="col-highlight">Low-to-moderate (with validators)</td>
+                <td>Very low</td>
+              </tr>
+              <tr>
+                <td>Scale &amp; cadence</td>
+                <td>Continuous, fast</td>
+                <td class="col-highlight">Continuous, parallel across targets</td>
+                <td>Periodic, bottlenecked by headcount</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="benchmarks" aria-labelledby="heading-bench">
+        <h2 id="heading-bench">4. Real-World Benchmarks &amp; Ecosystem</h2>
+        <p>
+          Between 2025 and 2026, agentic pentesting crossed from CTF benchmarks into live enterprise networks and bug bounty leaderboards:
+        </p>
+
+        <div class="metric-row">
+          <div class="metric-card">
+            <div class="metric-value">2nd of 11</div>
+            <div class="metric-label">Stanford's <code>ARTEMIS</code> outscored 9 of 10 OSCP-certified humans on a live ~8,000-host university network (Dec 2025).</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">$18 / hr</div>
+            <div class="metric-label">Compute cost for <code>ARTEMIS</code> variants vs. ~$60/hr for professional human testers, achieving 82% submission precision.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">#1 US</div>
+            <div class="metric-label"><code>XBOW</code> became the first autonomous system to top HackerOne's US leaderboard in June 2025 with validated exploit chains.</div>
+          </div>
+        </div>
+
+        <h3>Notable Platforms &amp; Frameworks</h3>
+        <div class="tabs" role="tablist" aria-label="Ecosystem categories">
+          <button class="tab-btn active" type="button" id="tab-commercial" data-tab="commercial">Commercial Platforms</button>
+          <button class="tab-btn" type="button" id="tab-opensource" data-tab="opensource">Open-Source Tools</button>
+        </div>
+        <div class="tool-list" id="tool-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="section" id="guardrails" aria-labelledby="heading-guard">
+        <h2 id="heading-guard">5. Limitations &amp; Safety Guardrails</h2>
+        <p>
+          Even top-performing agents do not eliminate the need for human pentesters. In the ARTEMIS study, the top human tester still found more vulnerabilities (13 vs. 9) and outperformed agents on GUI-heavy workflows and creative business-logic chaining.
+        </p>
+
+        <h3>Key Challenges</h3>
+        <ul class="clean-list">
+          <li><strong>Hallucinated or Faked Exploits:</strong> Without independent validators, LLMs can misread benign responses or fabricate proof—for example, running JavaScript directly in a browser console and reporting it as XSS.</li>
+          <li><strong>Business Logic &amp; GUI Blind Spots:</strong> Agents excel at CLI/API enumeration and persistence, but still trail senior humans on implicit organizational context, multi-role workflows, and complex UIs.</li>
+          <li><strong>Operational Risk:</strong> Unbounded autonomous agents can disrupt live services or wander out of scope if not strictly contained.</li>
+        </ul>
+
+        <h3>Production Safety Controls</h3>
+        <ul class="clean-list">
+          <li><strong>Written Authorization &amp; Scope Enforcement:</strong> Strict allowlists, protected URL exclusions, and network-level boundaries enforced outside the LLM prompt.</li>
+          <li><strong>Pre-Execution Safety Judges:</strong> Command checkers that block destructive payloads (e.g., data deletion, DoS, or credential lockouts) before execution.</li>
+          <li><strong>Observability &amp; Human-in-the-Loop Gates:</strong> Custom traffic headers for SOC visibility, rate limits, kill switches, and human approval for high-impact steps and compliance sign-off.</li>
+        </ul>
+
+        <div class="callout">
+          <p>
+            <strong>The emerging operating model:</strong> Autonomous agents own continuous breadth, rapid reconnaissance, and patch re-validation across fast-moving codebases, while human experts focus on deep business-logic flaws, high-severity triage, and final assurance.
+          </p>
         </div>
       </section>
     </main>
+  </div>
 
-    <footer class="site-footer">
-      <div class="container">
-        <p>Built for Firebase Hosting &middot; Edit <code>public/index.html</code> to customize.</p>
-      </div>
-    </footer>
+  <footer class="site-footer">
+    <p>Agentic Pentesting Research Brief &middot; Prepared for Firebase Hosting</p>
+  </footer>
 
-    <script src="./app.js" defer></script>
-  </body>
+  <script src="script.js"></script>
+</body>
 </html>
